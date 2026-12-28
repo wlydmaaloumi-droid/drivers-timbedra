@@ -1,0 +1,19 @@
+{
+  "name": "سائقين تمبدغة",
+  "short_name": "سائقين تمبدغة",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#eef6f1",
+  "theme_color": "#0a7a42",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "IMG-20261228-WA7295.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
