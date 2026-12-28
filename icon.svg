@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#ffc400"/>
+  <path d="M104 276l34-105c8-25 29-42 55-42h126c26 0 47 17 55 42l34 105v92c0 15-12 27-27 27h-16c-15 0-27-12-27-27v-18H174v18c0 15-12 27-27 27h-16c-15 0-27-12-27-27z" fill="#202124"/>
+  <path d="M169 207l-21 65h216l-21-65c-3-9-11-15-21-15H190c-10 0-18 6-21 15z" fill="#fff"/>
+  <circle cx="171" cy="318" r="24" fill="#ffc400"/>
+  <circle cx="341" cy="318" r="24" fill="#ffc400"/>
+  <text x="256" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="900" fill="#202124">BON</text>
+</svg>
