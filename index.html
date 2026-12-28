@@ -1,10 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>سائقين تمبدغة</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a7a42">
+<link rel="apple-touch-icon" href="IMG-20261228-WA7295.jpg">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -15,6 +17,7 @@ header p{margin:6px 0 0;opacity:.9}
 .card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
 input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
 button{background:#0a7a42;color:#fff;border:none;font-weight:bold;cursor:pointer}
+#installBtn{display:none;background:#f5a623;color:#222}
 .btns{display:flex;gap:8px;margin-top:10px}
 .btns a{flex:1;text-align:center;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
 .wa{background:#25d366}
@@ -34,6 +37,8 @@ button{background:#0a7a42;color:#fff;border:none;font-weight:bold;cursor:pointer
 <h1>🚕 سائقين تمبدغة</h1>
 <p>لقى سائق قريب منك وتواصل معاه مباشرة</p>
 </header>
+
+<button id="installBtn" onclick="installApp()">📲 تثبيت التطبيق في هاتفك</button>
 
 <div class="card">
 <h3>تسجيل سائق جديد</h3>
@@ -94,46 +99,4 @@ function render(){
     (!f || d.status === f) &&
     (!q || (d.full_name||"").includes(q) || (d.area||"").includes(q))
   );
-  document.getElementById("count").textContent = shown.length;
-  document.getElementById("list").innerHTML = shown.length
-    ? shown.map(d => `
-    <div class="card driver">
-      <b>${d.full_name}</b>
-      <span class="badge ${d.status==="متاح"?"ok":"busy"}">${d.status||""}</span>
-      <div>🚗 ${d.car_type||""} ${d.car_color||""}</div>
-      <div>🔢 ${d.plate_number||""}</div>
-      <div>📍 ${d.area||""}</div>
-      <div>📞 ${d.phone||""}</div>
-      <div class="btns">
-        <a class="call" href="tel:${d.phone||""}">📞 اتصال</a>
-        <a class="wa" href="https://wa.me/${waNumber(d.whatsapp||d.phone)}" target="_blank">واتساب</a>
-      </div>
-    </div>`).join("")
-    : "لا يوجد سائقين مطابقين";
-}
-
-async function register(){
-  const driver = {
-    full_name: document.getElementById("full_name").value.trim(),
-    phone: document.getElementById("phone").value.trim(),
-    whatsapp: document.getElementById("whatsapp").value.trim(),
-    car_type: document.getElementById("car_type").value.trim(),
-    car_color: document.getElementById("car_color").value.trim(),
-    plate_number: document.getElementById("plate_number").value.trim(),
-    area: document.getElementById("area").value.trim(),
-    status: document.getElementById("status").value
-  };
-  const msg = document.getElementById("msg");
-  if(!driver.full_name || !driver.phone){
-    msg.textContent = "الاسم ورقم الهاتف لازمين";
-    return;
-  }
-  const {error} = await supabaseClient.from("drivers").insert([driver]);
-  msg.textContent = error ? "خطأ: " + error.message : "تم التسجيل بنجاح ✓";
-  if(!error) loadDrivers();
-}
-
-loadDrivers();
-</script>
-</body>
-</html>
+  document.getElementBy
