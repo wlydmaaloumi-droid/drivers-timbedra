@@ -25,10 +25,21 @@ button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:12px;backg
 <label>الحي</label><input id="area">
 <label>الحالة</label>
 <select id="status"><option>متاح</option><option>مشغول</option></select>
-<button onclick="send()">سجلني عبر واتساب</button>
+<div style="background:#fff8e1;border:1px solid #ffc400;border-radius:12px;padding:15px;margin:15px 0">
+<h3>📋 شروط الانضمام</h3>
+<ul style="line-height:2">
+<li>عندي رخصة سياقة سارية</li>
+<li>سيارتي نظيفة وفي حالة جيدة</li>
+<li>نلتزم بالأسعار المحددة في التطبيق</li>
+<li>نحترم الزبناء ونوصل في الوقت</li>
+<li>معلوماتي المسجلة صحيحة</li>
+<li>أوافق أن الشركة تقطع <b>10%</b> من سعر كل مشوار</li>
+</ul>
+<label style="font-weight:bold"><input type="checkbox" id="agree" style="width:auto"> أوافق على جميع الشروط</label>
+</div>button onclick="send()">سجلني عبر واتساب</button>
 </div>
 <script>
-function send(){
+function send(){if(!document.getElementById('agree').checked){alert('لازم توافق على الشروط أولا');return;}
 const v=id=>document.getElementById(id).value.trim();
 if(!v('name')||!v('phone')){alert('اكتب الاسم ورقم الهاتف');return;}
 const t=`تسجيل سائق جديد - BON TAXI\nالاسم: ${v('name')}\nالهاتف: ${v('phone')}\nواتساب: ${v('wa')}\nالسيارة: ${v('car')}\nاللون: ${v('color')}\nاللوحة: ${v('plate')}\nالحي: ${v('area')}\nالحالة: ${v('status')}`;
@@ -37,6 +48,3 @@ location.href='https://wa.me/22246514541?text='+encodeURIComponent(t);
 </script>
 </body>
 </html>
-<li>معلوماتي المسجلة صحيحة</li>
-<li>أوافق أن الشركة تقطع <b>10%</b> من سعر كل مشوار</li>
-</ul>
