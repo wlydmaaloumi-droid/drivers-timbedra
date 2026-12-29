@@ -2,101 +2,38 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سائقين تمبدغة</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a7a42">
-<link rel="apple-touch-icon" href="IMG-20261228-WA7295.jpg">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل السائقين - BON TAXI تمبدغة</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:sans-serif;background:#eef6f1;margin:0;padding:15px;color:#222}
-header{background:#0a7a42;color:#fff;text-align:center;padding:20px;border-radius:16px;margin-bottom:15px}
-header h1{margin:0;font-size:28px}
-header p{margin:6px 0 0;opacity:.9}
-.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
-input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
-button{background:#0a7a42;color:#fff;border:none;font-weight:bold;cursor:pointer}
-#installBtn{display:none;background:#f5a623;color:#222}
-.btns{display:flex;gap:8px;margin-top:10px}
-.btns a{flex:1;text-align:center;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
-.wa{background:#25d366}
-.call{background:#0a7a42}
-.badge{padding:3px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-.ok{background:#e6f7ee;color:#0a7a42}
-.busy{background:#fdecec;color:#c0392b}
-.filters{display:flex;gap:8px}
-.filters input{flex:2}
-.filters select{flex:1}
-.driver b{font-size:19px}
-.driver div{margin:4px 0;color:#444}
+body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:16px}
+.card{max-width:480px;margin:auto;background:#1c1c1c;border-radius:16px;padding:20px}
+h1{color:#ffc400;text-align:center;font-size:22px}
+label{display:block;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;font-size:16px;box-sizing:border-box}
+button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:12px;background:#25d366;color:#fff;font-size:18px;font-weight:bold}
 </style>
 </head>
 <body>
-<header>
-<h1>🚕 سائقين تمبدغة</h1>
-<p>لقى سائق قريب منك وتواصل معاه مباشرة</p>
-</header>
-
-<button id="installBtn" onclick="installApp()">📲 تثبيت التطبيق في هاتفك</button>
-
 <div class="card">
-<h3>تسجيل سائق جديد</h3>
-<input id="full_name" placeholder="الاسم الكامل *">
-<input id="phone" placeholder="رقم الهاتف *" type="tel">
-<input id="whatsapp" placeholder="رقم الواتساب" type="tel">
-<input id="car_type" placeholder="نوع السيارة">
-<input id="car_color" placeholder="لون السيارة">
-<input id="plate_number" placeholder="رقم اللوحة">
-<input id="area" placeholder="الحي في تمبدغة">
-<select id="status">
-<option value="متاح">متاح</option>
-<option value="مشغول">مشغول</option>
-</select>
-<button onclick="register()">سجلني</button>
-<p id="msg"></p>
+<h1>🚖 تسجيل سائق - BON TAXI تمبدغة</h1>
+<label>الاسم الكامل</label><input id="name">
+<label>رقم الهاتف</label><input id="phone" inputmode="tel">
+<label>رقم واتساب</label><input id="wa" inputmode="tel">
+<label>نوع السيارة</label><input id="car">
+<label>لون السيارة</label><input id="color">
+<label>رقم اللوحة</label><input id="plate">
+<label>الحي</label><input id="area">
+<label>الحالة</label>
+<select id="status"><option>متاح</option><option>مشغول</option></select>
+<button onclick="send()">سجلني عبر واتساب</button>
 </div>
-
-<h3>السائقين المسجلين (<span id="count">0</span>)</h3>
-<div class="filters">
-<input id="search" placeholder="ابحث بالاسم ولا الحي..." oninput="render()">
-<select id="filter" onchange="render()">
-<option value="">الكل</option>
-<option value="متاح">متاح</option>
-<option value="مشغول">مشغول</option>
-</select>
-</div>
-<div id="list">جاري التحميل...</div>
-
 <script>
-const supabaseClient = supabase.createClient(
-  "https://guyjqvccjundjxfuzhun.supabase.co",
-  "sb_publishable_Xr2KD0z-7c0n5387GFNtLg_5VuUjKPA"
-);
-let drivers = [];
-
-function waNumber(n){
-  n = (n||"").replace(/\D/g,"");
-  if(n.length === 8) n = "222" + n;
-  return n;
+function send(){
+const v=id=>document.getElementById(id).value.trim();
+if(!v('name')||!v('phone')){alert('اكتب الاسم ورقم الهاتف');return;}
+const t=`تسجيل سائق جديد - BON TAXI\nالاسم: ${v('name')}\nالهاتف: ${v('phone')}\nواتساب: ${v('wa')}\nالسيارة: ${v('car')}\nاللون: ${v('color')}\nاللوحة: ${v('plate')}\nالحي: ${v('area')}\nالحالة: ${v('status')}`;
+location.href='https://wa.me/22246514541?text='+encodeURIComponent(t);
 }
-
-async function loadDrivers(){
-  const {data, error} = await supabaseClient
-    .from("drivers").select("*").order("id",{ascending:false});
-  if(error){
-    document.getElementById("list").innerHTML = "خطأ: " + error.message;
-    return;
-  }
-  drivers = data;
-  render();
-}
-
-function render(){
-  const q = document.getElementById("search").value.trim();
-  const f = document.getElementById("filter").value;
-  const shown = drivers.filter(d =>
-    (!f || d.status === f) &&
-    (!q || (d.full_name||"").includes(q) || (d.area||"").includes(q))
-  );
-  document.getElementBy
+</script>
+</body>
+</html>
