@@ -39,11 +39,26 @@ button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:12px;backg
 </div><button onclick="send()">سجلني عبر واتساب</button>
 </div>
 <script>
-function send(){if(!document.getElementById('agree').checked){alert('لازم توافق على الشروط أولا');return;}
-const v=id=>document.getElementById(id).value.trim();
-if(!v('name')||!v('phone')){alert('اكتب الاسم ورقم الهاتف');return;}
-const t=`تسجيل سائق جديد - BON TAXI\nالاسم: ${v('name')}\nالهاتف: ${v('phone')}\nواتساب: ${v('wa')}\nالسيارة: ${v('car')}\nاللون: ${v('color')}\nاللوحة: ${v('plate')}\nالحي: ${v('area')}\nالحالة: ${v('status')}`;
-location.href='https://wa.me/22246514541?text='+encodeURIComponent(t);
+async function send(){
+  if(!document.querySelector('input[type=checkbox]').checked){
+    alert('لازم توافق على الشروط أولا'); return;
+  }
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('name')||!v('phone')){alert('الاسم ورقم الهاتف لازمين');return;}
+  const driver={
+    full_name:v('name'), phone:v('phone'), whatsapp:v('wa'),
+    car_type:v('car'), car_color:v('color'),
+    plate_number:v('plate'), area:v('area'), status:v('status')
+  };
+  const key='sb_publishable_Xr2KD0z-7c0n5387GFNtLg_5VuUjKPA';
+  const r=await fetch('https://guyjqvccjundjxfuzhun.supabase.co/rest/v1/drivers',{
+    method:'POST',
+    headers:{'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json','Prefer':'return=minimal'},
+    body:JSON.stringify(driver)
+  });
+  if(!r.ok){alert('ما تحفظ التسجيل، جرب مرة ثانية');return;}
+  const t=`تسجيل سائق جديد - BON TAXI\nالاسم: ${v('name')}\nالهاتف: ${v('phone')}\nواتساب: ${v('wa')}\nالسيارة: ${v('car')} ${v('color')}\nاللوحة: ${v('plate')}\nالحي: ${v('area')}\nالحالة: ${v('status')}`;
+  location.href='https://wa.me/22246514541?text='+encodeURIComponent(t);
 }
 </script>
 </body>
