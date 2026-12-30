@@ -56,7 +56,7 @@ async function send(){
     headers:{'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json','Prefer':'return=minimal'},
     body:JSON.stringify(driver)
   });
-  if(!r.ok){alert('ما تحفظ التسجيل، جرب مرة ثانية');return;}
+  if(!r.ok){alert(await r.text());return;}
   const t=`تسجيل سائق جديد - BON TAXI\nالاسم: ${v('name')}\nالهاتف: ${v('phone')}\nواتساب: ${v('wa')}\nالسيارة: ${v('car')} ${v('color')}\nاللوحة: ${v('plate')}\nالحي: ${v('area')}\nالحالة: ${v('status')}`;
   location.href='https://wa.me/22246514541?text='+encodeURIComponent(t);
 }
