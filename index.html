@@ -46,7 +46,7 @@ if(!v('name')||!v('phone')){alert('الاسم ورقم الهاتف لازمين
 if(!/^[234]\d{7}$/.test(v('whatsapp'))){alert('رقم واتساب يجب أن يكون 8 أرقام ويبدأ بـ 2 أو 3 أو 4');return;}
 const r=await fetch(api,{method:'POST',
 headers:{'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json','Prefer':'return=minimal'},
-body:JSON.stringify({full_name:v('name'),phone:v('phone'),whatsapp:v('wa'),car_type:v('car'),car_color:v('color'),plate_number:v('plate'),area:v('area'),status:v('status')})});
+body:JSON.stringify({full_name:v('name'),phone:v('phone'),whatsapp:v('whatsapp'),car_type:v('car'),car_color:v('color'),plate_number:v('plate'),area:v('area'),status:v('status')})});
 if(!r.ok){const e=await r.text();alert(e.includes('23505')?'هذا الرقم مسجل من قبل':'حدث خطأ، حاول مرة أخرى');return;}
 const t=`تسجيل سائق جديد - BON TAXI\nالاسم: ${v('name')}\nالهاتف: ${v('phone')}\nواتساب: ${v('wa')}\nالسيارة: ${v('car')} ${v('color')}\nاللوحة: ${v('plate')}\nالحي: ${v('area')}\nالحالة: ${v('status')}`;
 location.href='https://wa.me/22246514541?text='+encodeURIComponent(t);
