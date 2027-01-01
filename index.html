@@ -34,7 +34,8 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px 
 
 <script>
 const key='sb_publishable_Xr2KD0z-7c0n5387GFNtLg_5VuUjKPA';
-const api='https://...function showTerms(){alert('شروط BON TAXI:\n\n1. المعلومات المقدمة صحيحة.\n2. احترام الزبائن والالتزام بالسعر المتفق عليه.\n3. الحفاظ على نظافة السيارة وسلامتها.\n4. يمكن حذف السائق عند تكرار الشكاوى.');}
+const api='https://guyjqvccjundjxfuzhun.supabase.co/rest/v1/drivers';
+function showTerms(){alert('شروط BON TAXI:\n\n1. المعلومات المقدمة صحيحة.\n2. احترام الزبائن والالتزام بالسعر المتفق عليه.\n3. الحفاظ على نظافة السيارة وسلامتها.\n4. يمكن حذف السائق عند تكرار الشكاوى.');}
 async function send(){
 if(!document.querySelector('input[type=checkbox]').checked){alert('لازم توافق على الشروط أولا');return;}
 const v=id=>document.getElementById(id).value.trim();
