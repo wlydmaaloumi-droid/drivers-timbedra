@@ -42,7 +42,8 @@ const key='sb_publishable_Xr2KD0z-7c0n5387GFNtLg_5VuUjKPA';
 const api='https://guyjqvccjundjxfuzhun.supabase.co/rest/v1/drivers';function showTerms(){alert('شروط BON TAXI:\n\n1. المعلومات المقدمة صحيحة.\n2. احترام الزبائن والالتزام بالسعر المتفق عليه.\n3. الحفاظ على نظافة السيارة وسلامتها.\n4. يمكن حذف السائق عند تكرار الشكاوى.');}async function send(){
 if(!document.querySelector('input[type=checkbox]').checked){alert('لازم توافق على الشروط أولا');return;}
 const v=id=>document.getElementById(id).value.trim();
-if(!v('name')||!v('phone')){alert('الاسم ورقم الهاتف لازمين');return;}
+if(!v('name')||!v('phone')){alert('الاسم ورقم الهاتف لازمين');return;}if(!/^[234]\d{7}$/.test(v('phone'))){alert('رقم الهاتف يجب أن يكون 8 أرقام ويبدأ بـ 2 أو 3 أو 4');return;}
+if(!/^[234]\d{7}$/.test(v('whatsapp'))){alert('رقم واتساب يجب أن يكون 8 أرقام ويبدأ بـ 2 أو 3 أو 4');return;}
 const r=await fetch(api,{method:'POST',
 headers:{'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json','Prefer':'return=minimal'},
 body:JSON.stringify({full_name:v('name'),phone:v('phone'),whatsapp:v('wa'),car_type:v('car'),car_color:v('color'),plate_number:v('plate'),area:v('area'),status:v('status')})});
