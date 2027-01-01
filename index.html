@@ -31,13 +31,11 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px 
 <button type="button" onclick="showTerms()">عرض الشروط</button>
 <button class="btn" onclick="send()">سجلني عبر واتساب</button>
 </div>
-<div class="card">
-<h2>🚕 السائقون المسجلون</h2>
-<div id="drivers">جاري التحميل...</div>
-</div>
+
 <script>
 const key='sb_publishable_Xr2KD0z-7c0n5387GFNtLg_5VuUjKPA';
-const api='https://guyjqvccjundjxfuzhun.supabase.co/rest/v1/drivers';function showTerms(){alert('شروط BON TAXI:\n\n1. المعلومات المقدمة صحيحة.\n2. احترام الزبائن والالتزام بالسعر المتفق عليه.\n3. الحفاظ على نظافة السيارة وسلامتها.\n4. يمكن حذف السائق عند تكرار الشكاوى.');}async function send(){
+const api='https://...function showTerms(){alert('شروط BON TAXI:\n\n1. المعلومات المقدمة صحيحة.\n2. احترام الزبائن والالتزام بالسعر المتفق عليه.\n3. الحفاظ على نظافة السيارة وسلامتها.\n4. يمكن حذف السائق عند تكرار الشكاوى.');}
+async function send(){
 if(!document.querySelector('input[type=checkbox]').checked){alert('لازم توافق على الشروط أولا');return;}
 const v=id=>document.getElementById(id).value.trim();
 if(!v('name')||!v('phone')){alert('الاسم ورقم الهاتف لازمين');return;}if(!/^[234]\d{7}$/.test(v('phone'))){alert('رقم الهاتف يجب أن يكون 8 أرقام ويبدأ بـ 2 أو 3 أو 4');return;}
