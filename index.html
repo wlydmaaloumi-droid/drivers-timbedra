@@ -16,9 +16,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px 
 <div class="card">
 <h2>🚖 تسجيل سائق - BON TAXI</h2>
 <input id="name" placeholder="الاسم الكامل">
-<input id="phone" placeholder="رقم الهاتف" inputmode="tel">
-  if(!/^[234]\d{7}$/.test(phone)){alert('رقم الهاتف يجب أن يكون 8 أرقام ويبدأ بـ 2 أو 3 أو 4');return;}
-if(!/^[234]\d{7}$/.test(whatsapp)){alert('رقم واتساب يجب أن يكون 8 أرقام ويبدأ بـ 2 أو 3 أو 4');return;}
+<input id="phone" placeholder="رقم الهاتف" inputmode="tel">async function send(){
 <input id="wa" placeholder="رقم واتساب" inputmode="tel">
 <input id="car" placeholder="نوع السيارة">
 <input id="color" placeholder="لون السيارة">
